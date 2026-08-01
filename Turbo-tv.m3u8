@@ -1,13 +1,28 @@
 <?php
-// Local file path (Same server par maujood file)
+// Local file path
 $local_m3u8 = __DIR__ . '/Mystrem-shin-chan(TURBO-TV).m3u8';
+
+// Aapka exact Telegram channel link
 $telegram_url = "https://t.me/turbotv1";
 
-// Headers check
+// Headers read karein
 $user_agent = isset($_SERVER['HTTP_USER_AGENT']) ? strtolower($_SERVER['HTTP_USER_AGENT']) : '';
 $accept = isset($_SERVER['HTTP_ACCEPT']) ? strtolower($_SERVER['HTTP_ACCEPT']) : '';
 
-// 1. Valid Players / Apps (VLC, OTT Navigator, IPTV Players)
+// 1. PYTHON / CURL / SCRIPTS (Jo Redirect bypass karne ki koshish karein)
+if (
+    empty($user_agent) || 
+    strpos($user_agent, 'python') !== false || 
+    strpos($user_agent, 'curl') !== false || 
+    strpos($user_agent, 'requests') !== false || 
+    strpos($user_agent, 'postman') !== false
+) {
+    header("HTTP/1.1 403 Forbidden");
+    echo "Bhosdike! Apne baap ko mat sikha. Telegram join kar pehle: " . $telegram_url;
+    exit();
+}
+
+// 2. IPTV PLAYERS (VLC, OTT Navigator, TViMate, Player Apps)
 if (
     strpos($user_agent, 'vlc') !== false || 
     strpos($user_agent, 'exoplayer') !== false || 
@@ -26,20 +41,7 @@ if (
     }
 }
 
-// 2. Python / Curl / Script Bypassers
-if (
-    empty($user_agent) || 
-    strpos($user_agent, 'python') !== false || 
-    strpos($user_agent, 'curl') !== false || 
-    strpos($user_agent, 'requests') !== false || 
-    strpos($user_agent, 'postman') !== false
-) {
-    header("HTTP/1.1 403 Forbidden");
-    echo "Bhosdike! Apne baap ko mat sikha. Telegram join kar pehle: " . $telegram_url;
-    exit();
-}
-
-// 3. Direct Browser Open / Normal Users
-header("Location: " . $telegram_url, true, 301);
+// 3. JAB KOI DIRECT BROWSER ME LINK OPEN KARE (Telegram Redirect)
+header("Location: " . $telegram_url, true, 302);
 exit();
 ?>
